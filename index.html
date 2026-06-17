@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Recruiter AI Screening Assistant is a static, rule-based portfolio prototype for structured CV screening support."
+    />
+    <title>Recruiter AI Screening Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Recruiter AI Screening Assistant</h1>
+        <h2>A portfolio prototype for structured, evidence-based CV screening.</h2>
+        <p>
+          This static demo helps recruiters compare a CV against role requirements using transparent scoring,
+          evidence highlights and interview follow-up questions. It supports human review rather than replacing
+          hiring judgement.
+        </p>
+        <div class="badge-row" aria-label="Prototype labels">
+          <span class="badge">Prototype Mode</span>
+          <span class="badge">Local Logic</span>
+          <span class="badge">Human Review</span>
+          <span class="badge">AI-ready</span>
+          <span class="badge">GitHub Pages Ready</span>
+        </div>
+      </section>
+
+      <section class="workflow-strip" aria-label="Workflow steps">
+        <article><span>Step 1</span><strong>Select role template</strong></article>
+        <article><span>Step 2</span><strong>Review criteria</strong></article>
+        <article><span>Step 3</span><strong>Load demo CV</strong></article>
+        <article><span>Action</span><strong>Run screening</strong></article>
+        <article><span>Step 4</span><strong>Review screening result</strong></article>
+        <article><span>Step 5</span><strong>Save or export report</strong></article>
+      </section>
+
+      <section class="workflow-panel" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">Main Workflow</h2>
+        <div class="workflow-grid">
+          <div>
+            <h3>Step 1: Select role template</h3>
+            <label for="role-template">Role template</label>
+            <select id="role-template"></select>
+
+            <h3>Step 2: Review editable criteria</h3>
+            <details class="criteria-box" open>
+              <summary>Edit criteria</summary>
+              <div class="criteria-columns">
+                <label>
+                  Must-have requirements
+                  <textarea id="must-have" rows="7"></textarea>
+                </label>
+                <label>
+                  Nice-to-have requirements
+                  <textarea id="nice-to-have" rows="7"></textarea>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div>
+            <h3>Step 3: Load demo CV</h3>
+            <label for="candidate-select">Candidate</label>
+            <select id="candidate-select"></select>
+            <p class="muted">
+              This prototype uses built-in demo CVs only, keeping the workflow local, repeatable and easy to review.
+            </p>
+            <article class="candidate-panel" id="candidate-panel"></article>
+            <button id="run-screening" class="primary-action" type="button">Run Screening</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results-panel hidden" aria-live="polite">
+        <h2>Step 4: Review Screening Result</h2>
+        <section>
+          <h3>1. Overall Match Snapshot</h3>
+          <p class="human-note">
+            This tool does not make hiring decisions. It supports recruiter review by showing structured evidence,
+            gaps and follow-up questions.
+          </p>
+          <div class="snapshot-grid" id="snapshot-grid"></div>
+        </section>
+
+        <section>
+          <h3>2. Requirement Evidence Table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Requirement</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Evidence found in CV</th>
+                  <th>Confidence</th>
+                  <th>Recruiter note</th>
+                </tr>
+              </thead>
+              <tbody id="evidence-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="result-columns">
+          <div>
+            <h3>3. Missing or Weak Areas</h3>
+            <ul id="missing-list"></ul>
+          </div>
+          <div>
+            <h3>4. Risk Flags</h3>
+            <ul id="risk-list"></ul>
+          </div>
+        </section>
+
+        <section>
+          <h3>5. Interview Questions</h3>
+          <div id="question-list" class="question-list"></div>
+        </section>
+
+        <section>
+          <h3>6. Save / Export Report</h3>
+          <div class="action-row">
+            <button id="save-candidate" class="primary-action" type="button">Save Candidate</button>
+            <div class="export-menu">
+              <button id="export-toggle" type="button">Export</button>
+              <div id="export-options" class="export-options hidden">
+                <button type="button" data-export="json">Export JSON</button>
+                <button type="button" data-export="csv">Export CSV</button>
+                <button type="button" data-export="markdown">Export Markdown</button>
+              </div>
+            </div>
+          </div>
+          <p id="save-notice" class="success-note hidden">Candidate review saved for comparison.</p>
+        </section>
+      </section>
+
+      <section class="saved-panel" aria-labelledby="saved-title">
+        <h2 id="saved-title">Saved Candidates</h2>
+        <div id="saved-candidates" class="saved-list">
+          <p class="muted">Saved candidate reviews will appear here after screening.</p>
+        </div>
+
+        <h3>Compare Evidence</h3>
+        <p class="muted">Review differences side by side. The app does not rank candidates as best or worst.</p>
+        <div id="compare-controls" class="compare-controls hidden">
+          <label>
+            Candidate A
+            <select id="compare-a"></select>
+          </label>
+          <label>
+            Candidate B
+            <select id="compare-b"></select>
+          </label>
+        </div>
+        <div id="compare-table" class="table-wrap"></div>
+      </section>
+
+      <section class="concept-panel">
+        <h2>What Live AI Would Add</h2>
+        <p>
+          The current version uses local rule-based logic: role templates, editable criteria, keyword matching,
+          evidence extraction and template-based feedback. A future API integration could improve the workflow
+          without changing the human review principle.
+        </p>
+        <div class="concept-grid">
+          <article><h3>Prototype mode</h3><p>Works now without an API key and avoids claiming live AI where none is used.</p></article>
+          <article><h3>Local rule-based logic</h3><p>Uses transparent keyword matching, structured criteria and repeatable scoring.</p></article>
+          <article><h3>AI-ready workflow</h3><p>The interface already separates inputs, evidence review, gaps, risks and reporting.</p></article>
+          <article><h3>Future API integration</h3><p>Could add richer parsing, nuanced matching, reasoning summaries and stronger reports.</p></article>
+        </div>
+      </section>
+
+      <section class="case-study">
+        <h2>Case Study</h2>
+        <div class="case-grid">
+          <article><h3>Original idea</h3><p>The original idea was to create an AI recruitment screening assistant that helps recruiters review CVs against role requirements in a more structured way.</p></article>
+          <article><h3>Why no API in this version</h3><p>This portfolio version does not use an external AI API. Instead of pretending to use live AI, it uses local rule-based logic to demonstrate the workflow clearly and honestly.</p></article>
+          <article><h3>Functional workaround</h3><p>The prototype uses role templates, editable criteria, keyword matching, evidence extraction and scoring rules. This allows the app to produce useful screening feedback without needing an API key.</p></article>
+          <article><h3>Three-layer prototype approach</h3><p>The functional demo layer shows what works now. The AI concept layer explains what live AI would improve. The human review layer makes clear that the tool supports recruiter judgement.</p></article>
+          <article><h3>Human review principle</h3><p>The app does not make hiring decisions. It shows evidence, gaps, risks and follow-up questions so a recruiter can review candidates more consistently and transparently.</p></article>
+          <article><h3>Future AI integration</h3><p>A future version could connect to an AI API to improve CV parsing, evidence extraction, skill matching, reasoning summaries and report writing.</p></article>
+          <article><h3>What this demonstrates</h3><p>This project shows practical AI workflow design, product thinking, structured analysis, UX design, responsible AI awareness and basic JavaScript logic.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

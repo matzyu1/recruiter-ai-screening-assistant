@@ -1,0 +1,26 @@
+Alex Morgan
+Junior AI Analyst
+
+Summary
+Junior AI and data professional with experience building Python automation tools, Streamlit dashboards, and LLM-assisted workflows for operational teams.
+
+Skills
+- Python, pandas, SQL, Streamlit
+- OpenAI API prompt design and JSON-based outputs
+- Workflow documentation and stakeholder communication
+- Basic testing with pytest
+
+Experience
+AI Workflow Intern, BrightOps Studio
+- Built a Streamlit tool that summarised support tickets and exported structured CSV reports.
+- Used pandas to clean operational data and identify process bottlenecks.
+- Wrote prompt templates that instructed an LLM to provide evidence-backed summaries.
+- Presented findings to non-technical stakeholders and gathered feedback.
+
+Projects
+Recruitment Screening Prototype
+- Created a CV and job description comparison workflow with Python and OpenAI API.
+- Added responsible AI disclaimers and human review checkpoints.
+
+Education
+BSc Business Analytics

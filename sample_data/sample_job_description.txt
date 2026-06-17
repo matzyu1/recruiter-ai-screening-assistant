@@ -1,0 +1,11 @@
+Junior AI Automation Analyst
+
+We are looking for a junior analyst to support AI-enabled process improvement projects. The role will involve building lightweight prototypes, analysing operational data, and communicating findings to business stakeholders.
+
+Requirements
+- Experience with Python for automation or data analysis.
+- Ability to use pandas for data cleaning and reporting.
+- Familiarity with LLMs, prompt design, or OpenAI API workflows.
+- Ability to build simple user-facing tools or dashboards.
+- Clear written communication and documentation skills.
+- Nice to have: experience with testing, Streamlit, or workflow automation.
