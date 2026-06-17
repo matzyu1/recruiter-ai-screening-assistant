@@ -4,6 +4,14 @@ Recruiter AI Screening Assistant is a portfolio-ready prototype for structured, 
 
 The published GitHub Pages version is a static site. It uses local JavaScript logic only and does not call an external AI API.
 
+## Visual Guide
+
+![Recruiter AI Screening Assistant walkthrough](./assets/CV_Screening_Assistant.gif)
+
+<p>
+  <a href="https://screening.matt-yu.com/" target="_blank" rel="noopener noreferrer"><strong>Check out my work here!</strong></a>
+</p>
+
 ## Problem
 
 Recruiters and hiring managers often need to review CVs quickly while keeping screening consistent, auditable, and fair. Manual screening can be time-consuming, and unstructured chatbot answers can be hard to inspect or challenge.
@@ -61,9 +69,7 @@ Source prototype and tests:
 
 ## Live Demo
 
-Live demo placeholder:
-
-`https://matzyu1.github.io/recruiter-ai-screening-assistant/`
+[https://screening.matt-yu.com/](https://screening.matt-yu.com/)
 
 ## Portfolio Case Study Note
 
